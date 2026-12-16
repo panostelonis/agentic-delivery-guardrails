@@ -8,7 +8,7 @@
     "src/payments/**"
   ],
   "protectedBranches": ["main", "release"],
-  "prodPatterns": ["prod-db\\.example\\.com", "--context\\s+prod\\b", "cf\\s+target\\s+-s\\s+prod"],
+  "prodPatterns": ["prod-db\\.example\\.com", "--context\\s+prod\\b", "--profile\\s+prod\\b"],
   "contextWarnAt": 200000,
   "contextStep": 100000
 }

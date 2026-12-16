@@ -3,14 +3,13 @@
 This repo is built openly, around one idea: **adopt AI without losing control of correctness, of cost, or of your dependencies, by putting what you can't fully trust behind a boundary you own, and verifying it with checks you run.** Everything below is that same idea, at different stages.
 
 ## Here now
-- **The guardrails, two layers.** What an agent may *change* (1–9) and what it may *claim* (10–13, the claims layer).
+- **The guardrails, three parts.** What an agent may *change* (1–9), what it may *claim* (10–13, the claims layer), and where the gates live (14).
 - **The 100-PR study.** How often the dangerous kind of change actually shows up in a live codebase (public data, reproducible).
-- **Worked checks on real public PRs.** A cal.com schema gate, a Medusa CI-config gate, and a comparison against OpenAI Codex's own `AGENTS.md`.
+- **A comparison against OpenAI Codex's own `AGENTS.md`**, pinned to an upstream commit.
 - **A drop-in `AGENTS.md` template.**
 
-## Also here now
 - **Enforcement hooks (guardrail 14).** Claude Code hooks that refuse writes to protected paths, merges and pushes to protected branches, and production commands before they run, with the override kept in the session's environment. A fixture suite (`hooks/test/`) pins what each blocks and lets through, including the false positive it deliberately accepts.
-- **The claim-checker.** A runnable, deterministic tool that checks an agent's state claims ("merged", "done", "no secrets added") against the repo, and says plainly which it can't verify. Built, with a committed self-test (`claim-check/selftest.sh`) that reproduces the controlled-repo verification, plus a reproducible demo against a live public one.
+- **The claim-checker.** A runnable, deterministic tool that checks an agent's state claims ("merged", "contains commit", "path exists", "no secrets added") against the repo, and says plainly which it can't verify. Built, with a committed self-test (`claim-check/selftest.sh`) that reproduces the controlled-repo verification, plus a reproducible demo against a live public one.
 
 ## Next — the economics & control of AI adoption
 The same control thesis, applied to the money and the dependencies. Direction only, except for the first runnable piece noted below.

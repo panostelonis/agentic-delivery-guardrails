@@ -35,7 +35,8 @@ Anyone can wire seven agents together. What makes it usable in a regulated codeb
 things the system is *structurally not allowed to do*. See [`../GUARDRAILS.md`](../GUARDRAILS.md)
 for the full set. The short version: no auto-merge, worktree isolation, cap fix-rounds at two, no
 schema changes, spec-don't-generate across the invariant boundary, no env/config changes, model-level
-changes need approval, roll out in widening phases.
+changes need approval, roll out in widening phases; then one source of truth for generated artifacts (9),
+the claims layer (10–13), and enforcing the hard gates in the harness (14).
 
 That list is a **map of where being wrong is expensive.** Every guardrail sits on a
 boundary where an error is hard to detect, hard to reverse, or both. That's the whole design method.
