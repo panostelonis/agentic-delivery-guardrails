@@ -1,0 +1,14 @@
+{
+  "protectedPaths": [
+    "**/migrations/**",
+    ".github/workflows/**",
+    "**/.env",
+    "**/.env.*",
+    "infra/**",
+    "src/payments/**"
+  ],
+  "protectedBranches": ["main", "release"],
+  "prodPatterns": ["prod-db\\.example\\.com", "--context\\s+prod\\b", "cf\\s+target\\s+-s\\s+prod"],
+  "contextWarnAt": 200000,
+  "contextStep": 100000
+}
