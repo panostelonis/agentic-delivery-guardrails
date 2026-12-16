@@ -2,8 +2,8 @@
 
 This is where the guardrails get tested against real, public code anyone can inspect.
 
-The plan is to run the guarded pipeline (or individual guardrails) against real open-source
-codebases, and commit the artifacts here: the agent prompts, the PRs produced, the guardrail-check
+Each entry runs the method (or individual guardrails) against real open-source code and commits the
+artifacts here: the agent prompts, the PRs produced, the guardrail-check
 output, and any before/after measurements. Because the target repos are public, anyone can
 reproduce, re-run, or dispute the result.
 
@@ -21,7 +21,8 @@ reproduce, re-run, or dispute the result.
       ([`2026-06-14-codex-agentsmd/`](2026-06-14-codex-agentsmd/)). OpenAI Codex's `AGENTS.md` mapped
       row-by-row against the guardrails. The validation case: a team that *builds* coding agents
       independently drew the same invariant (#5), reasoning-kernel (#7), and bounded-change (#3)
-      boundaries, stated in prose, not yet enforced as gates.
+      boundaries, stated in prose, not yet enforced as gates. (Compared against guardrails 1–8, which
+      were all there were at the time; for enforcing gates in the harness, see [`../hooks/`](../hooks/).)
 
 - [x] **The 100-PR study: what the risk surface actually looks like**
       ([`2026-06-14-calcom-corpus-study/`](2026-06-14-calcom-corpus-study/)). Classified 100 merged
@@ -30,7 +31,7 @@ reproduce, re-run, or dispute the result.
       *cheap* path-level gates. (Schema PRs were rare in the window, 1 of 100, so the bundling rate
       rests on n=1; stated as a single data point, not a trend.)
 
-## Planned
+## Planned (also tracked in [`../ROADMAP.md`](../ROADMAP.md))
 
 - [ ] **A guarded change end-to-end.** Take a small `good first issue`, run it through the pipeline
       with worktree isolation and the 2-round cap, link the resulting PR.

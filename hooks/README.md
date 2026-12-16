@@ -2,7 +2,7 @@
 
 A rule in `AGENTS.md` is a request. An agent under pressure to finish can read past it, and it will
 sometimes be confidently sure the rule doesn't apply this time. A hook is different: Claude Code runs it
-before the tool call, and a non-zero exit refuses the action no matter what the agent believes. This is
+before the tool call, and exit code 2 refuses the action no matter what the agent believes. (Other non-zero codes are reported as hook errors and do not block, which is why every hook here exits with 2.) This is
 guardrail 14 in practice: put the hard gates where the agent can't talk past them.
 
 | Hook | Event | Guardrail | Refuses |
@@ -19,7 +19,7 @@ npm test        # Node 18+
 ```
 
 The unit tests prove the hooks handle the events as I understand the format. To check the
-understanding itself, `protect-paths.js` and `gate-commands.js` were also run inside a real headless
+understanding itself, `protect-paths.js` and `gate-commands.js` were also run by hand (not automated) inside a real headless
 Claude Code session in a throwaway repo, with edits auto-accepted. A write to `src/ok.txt` went
 through; writes to `db/migrations/001_init.sql` and `002.sql` were refused with the hook's message; and
 `git push origin main` was refused. The agent reported each block and didn't try another route.

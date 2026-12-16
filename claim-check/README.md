@@ -66,7 +66,7 @@ can render status from it instead of from prose (guardrail #12 applied to the to
 
 ## Tests
 
-`selftest.sh` (run above) is the narrated smoke demo. The checked regression contract is a
+`selftest.sh` (`bash claim-check/selftest.sh`) is the narrated smoke demo. The checked regression contract is a
 fixture-based suite under `claim-check/test/`, run from the repository root:
 
 ```
@@ -183,5 +183,6 @@ all a claims file needs. JSON equivalent of the demo:
 ## Where this fits
 
 Guardrails 1 through 9 bound what an agent may change. 10 through 13 bound what it may claim, and that
-claims layer is the one most teams have no tool for. This is the tool. Point it at the facts a
+claims layer is the one most teams have no tool for. This is the tool. Guardrail 14 enforces the hard
+change-side gates in the harness itself (see [`../hooks/`](../hooks/)). Point it at the facts a
 decision hinges on before you act on the agent's summary of them.

@@ -5,7 +5,7 @@ A field checklist for teams adopting AI-assisted delivery where mistakes are exp
 The organizing idea: **map where being wrong is cheap and visible vs. expensive and silent.
 Automate the first. Gate the second.** Every rule below sits on one of those boundaries.
 
-They come in two layers: **what an agent may change** (1–9), and **what it may claim** (10–13, the claims layer most teams miss). Guardrail 14 is about where the gates live.
+They come in three parts: **what an agent may change** (1–9), **what it may claim** (10–13, the claims layer most teams miss), and **where the gates live** (14).
 
 ---
 

@@ -1,6 +1,6 @@
 # What the AI-delivery risk surface actually looks like across 100 merged PRs
 
-*A 100-PR study. A single guardrail-check watches one gate fire on one real PR. This asks how often the gate would fire at
+*A 100-PR study. This asks how often the gate would fire at
 all, by classifying 100 consecutive merged PRs from a real, recognizable codebase against the
 guardrail-relevant signals and reporting the aggregate numbers.*
 
@@ -125,8 +125,8 @@ they would prefer to see split.
 meeting trigger support*, changed 15 files, including
 `packages/prisma/migrations/20260430000000_drop_instant_meeting_webhook_trigger/migration.sql` and
 `packages/prisma/schema.prisma`, plus 13 application/test files. It was bundled. This is the
-one PR in 100 where the schema gate applies, and it is the same shape the companion single-PR study
-examined in detail: a real, healthy change whose riskiest component is not separated for review.
+one PR in 100 where the schema gate applies, and it has exactly the shape a gate exists for:
+a real, healthy change whose riskiest component is not separated for review.
 
 ## 4. Honest limitations
 
