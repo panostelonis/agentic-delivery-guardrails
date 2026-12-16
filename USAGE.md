@@ -12,7 +12,8 @@ grows linearly with context size, not with the size of your question: a turn at 
 context pays four times the cache-read cost of the same turn at 100k.
 
 My own numbers, from one month of heavy daily use (about 63,000 model requests), counted from Claude
-Code's local session files with duplicates removed and priced at API list prices:
+Code's local session files with duplicates removed and priced at API list prices by
+[`cost/usage-report.js`](cost/), which you can run on your own machine:
 
 | | Share of tokens | Share of cost |
 |---|---|---|
@@ -134,7 +135,9 @@ strongest model for reasoning work and route down only the work whose output can
 ```
 
 ## Measure it
-Before and after you adopt these, compare two numbers over a week: total spend (or tokens), and
-average context size per turn. If the second drops and the work still gets done, the directives are
-doing their job. If you measure it on a public task, open an issue with the numbers; a reproducible
-before-and-after is exactly what the [roadmap's](ROADMAP.md) cost item is missing.
+Run `node cost/usage-report.js` (see [`cost/`](cost/)) before and after you adopt these, and compare two
+numbers over a week: the share of cost that is context, and the average context size per main-session
+turn. Mine averaged 239k tokens per turn in November (p90 451k). If the second number drops and the work
+still gets done, the directives are doing their job. If you measure it on a public task, open an issue
+with the numbers; a reproducible before-and-after is exactly what the [roadmap's](ROADMAP.md) cost item
+is missing.
