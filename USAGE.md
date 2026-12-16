@@ -7,14 +7,25 @@ mostly portable. At the end there's a block you can paste into your `CLAUDE.md`.
 ## The one fact everything follows from
 
 **Every turn re-reads the whole conversation.** The model doesn't remember; the harness sends the
-full context again on each turn, mostly from the prompt cache. So cost per turn grows with context
-size, not with the size of your question. A question asked at 400k tokens of context costs several
-times what the same question costs at 100k.
+full context again on each turn, mostly from the prompt cache. So the context part of a turn's cost
+grows linearly with context size, not with the size of your question: a turn at 400k tokens of
+context pays four times the cache-read cost of the same turn at 100k.
 
-In one month of my own heavy daily use, about 98% of tokens were cache reads, the model re-reading
-context rather than writing output. That's one person's number, not a reproducible measurement.
-Check your own with `/cost`, `/status` or your account's usage page before taking my word for it. If
-your split looks anything like that, **context size is the lever, not the model price.**
+My own numbers, from one month of heavy daily use (about 63,000 model requests), counted from Claude
+Code's local session files with duplicates removed and priced at API list prices:
+
+| | Share of tokens | Share of cost |
+|---|---|---|
+| Cache reads (re-reading context) | 98.0% | 53% |
+| Cache writes (putting new context into the cache) | 1.7% | 30% |
+| Output | 0.3% | 17% |
+| Uncached input (your prompts, roughly) | under 0.01% | about 0% |
+
+Read the two columns separately. Cache reads are almost all the *tokens* but only about half the
+*cost*, because they're priced at a tenth to a twentieth of fresh input, depending on the model. The claim that holds is this one: cache reads
+and cache writes both scale with context, and together they were **about 83% of the cost.** That's why
+context size is the main lever. It is one person's month, not a general law, and list prices aren't
+what a subscription plan bills. Measure your own split before taking mine.
 
 ## Directives
 
@@ -89,11 +100,16 @@ the background so the session stays interactive, put a CPU budget on test and bu
 sessions queue instead of thrashing, and give each session its own git worktree.
 
 ## What doesn't help much
-- **Switching to a cheaper main model to save money.** The savings are small next to context size, and
-  you pay them back in rework.
-- **Shorter prompts.** Your prompt is a rounding error next to the context it's appended to.
-- **`/compact` as a habit.** Useful when you truly need the thread, but a hand-off note is cheaper
-  and more accurate.
+- **Shorter prompts.** Uncached input was about 0% of my cost. Your prompt is a rounding error next
+  to the context it's appended to.
+- **`/compact` as a habit.** That's my judgement, not a measurement. It's useful when you truly need
+  the thread, but a hand-off note keeps exactly what the next step needs, where a compact summary
+  keeps a lossy version of everything.
+
+On the main model: a cheaper one lowers every line of the bill by its price ratio, so it does save
+money. Whether it pays off depends on how much rework it causes, which I haven't measured. I keep the
+strongest model for reasoning work and route down only the work whose output can be checked
+(directive 5).
 
 ## Paste into your `CLAUDE.md`
 

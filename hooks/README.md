@@ -18,6 +18,14 @@ Claude Code does (a JSON event on stdin) and assert what it blocks and what it l
 npm test        # Node 18+
 ```
 
+The unit tests prove the hooks handle the events as I understand the format. To check the
+understanding itself, `protect-paths.js` and `gate-commands.js` were also run inside a real headless
+Claude Code session in a throwaway repo, with edits auto-accepted. A write to `src/ok.txt` went
+through; writes to `db/migrations/001_init.sql` and `002.sql` were refused with the hook's message; and
+`git push origin main` was refused. The agent reported each block and didn't try another route.
+`context-guard.js` was checked against a real session file: it reported 187k tokens where Claude Code's
+own status data showed 184k one turn earlier.
+
 ## Install
 
 1. Copy this folder to `.claude/hooks/` in your repo (or `~/.claude/hooks/` for every repo).
@@ -64,8 +72,8 @@ blocked: that prefix only reaches the command, never the hook. A test pins this.
   `sed -i 's/HOST/prod-db.example.com/' runbook.md` exactly as it blocks `psql -h prod-db.example.com`.
   It fails closed, on purpose, and a test pins that too. While this hook was being written, its parent version
   blocked the very command that copied it, because the command text contained the production
-  pattern. Expect a handful of these false positives a week, and keep the block message telling
-  the agent how to rephrase.
+  pattern. I haven't measured how often that happens; it depends on how often your agent handles
+  text that names production. Keep the block message telling the agent how to rephrase.
 - **A bare `git push` from a protected branch isn't caught.** The hook reads the command, not the
   checked-out branch. The server-side backstop is branch protection.
 - **Hooks are the first gate, not the last.** Pair them with branch protection, required reviews and a
