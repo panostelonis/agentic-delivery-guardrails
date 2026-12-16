@@ -41,9 +41,10 @@ If you have thought hard about AI adoption already, most of these will be famili
 
 | Path | What it is |
 |---|---|
-| [`GUARDRAILS.md`](GUARDRAILS.md) | The thirteen guardrails, in two layers: what an agent may *change* (1 to 9) and what it may *claim* (10 to 13, the claims layer). |
+| [`GUARDRAILS.md`](GUARDRAILS.md) | The fourteen guardrails: what an agent may *change* (1 to 9), what it may *claim* (10 to 13, the claims layer), and where the gates live (14). |
+| [`hooks/`](hooks/) | Claude Code hooks that enforce the hard gates before the action runs: protected paths, no merges or pushes to protected branches, no production commands, and a context-size cost warning. Tested, with their limits written down. |
 | [`examples/`](examples/) | Reproductions on public code: the 100-PR study and a comparison against OpenAI Codex's own `AGENTS.md`. |
-| [`skills/`](skills/) | Runnable Claude Code commands, including a guardrail-check that reviews a diff against the rules before you open a PR. |
+| [`skills/`](skills/) | Runnable Claude Code commands: a guardrail-check that reviews a diff against the rules before you open a PR, and a grounded change review. |
 | [`templates/AGENTS.md`](templates/AGENTS.md) | A drop-in `AGENTS.md` template for a real, multi-package repo. |
 | [`pipeline/DESIGN.md`](pipeline/DESIGN.md) | The design of a seven-agent pipeline where a human owns every expensive decision. |
 
