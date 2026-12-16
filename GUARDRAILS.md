@@ -5,7 +5,7 @@ A field checklist for teams adopting AI-assisted delivery where mistakes are exp
 The organizing idea: **map where being wrong is cheap and visible vs. expensive and silent.
 Automate the first. Gate the second.** Every rule below sits on one of those boundaries.
 
-They come in two layers: **what an agent may change** (1–9), and **what it may claim** (10–13, the claims layer most teams miss).
+They come in two layers: **what an agent may change** (1–9), and **what it may claim** (10–13, the claims layer most teams miss). Guardrail 14 is about where the gates live.
 
 ---
 
@@ -74,7 +74,10 @@ agent's summary of it.
 ### 11. A passing self-check is not grounding.
 An agent confirming its own work proves the check ran. It says nothing about whether the work is
 right. Grounding means checking against something the agent didn't produce: the code, the data, the
-record.
+record. Where a claim can't be checked yet, make the agent say so: tag each load-bearing claim
+`[Certain]` (proven against the record), `[Likely]` (one step unproven) or `[Guessing]` (no evidence,
+written as a question). A guess phrased as a question doesn't get past a tired reviewer the way a
+confident sentence does.
 
 ### 12. Render status from data instead of narrating it.
 A "done" reported in prose is the last hallucination surface. Generate reports and dashboards
@@ -89,13 +92,28 @@ in the siblings.
 
 ---
 
+## Enforcement: where the gates live
+
+### 14. Enforce the hard gates in the harness, not the prompt.
+A rule in `AGENTS.md` is a request. An agent will sometimes be confidently sure a rule doesn't apply
+this time, and nothing stops it acting on that. Put the gates you can't afford to miss (migrations,
+config, merges, production) in a hook the harness runs before the action, so a refusal doesn't depend
+on the agent agreeing. Keep the human override in the session's environment, where the agent can't
+reach it. Expect false positives, because a text match can't tell using a name from mentioning it. Make
+every block message say what to do instead. And treat the hook as the first gate, not the last: branch
+protection and a path-level CI check still stop everyone, agent or not. Runnable hooks and their tests
+are in [`hooks/`](hooks/).
+
+---
+
 ## How to use this
 
 1. Print it. Put it at the top of your `AGENTS.md` or contributing guide (see
    [`templates/AGENTS.md`](templates/AGENTS.md)).
 2. Before you wire up a single agent, walk *your* codebase and write down your own
    expensive-and-silent failure classes. Those become your hard gates.
-3. Wire a check that enforces the mechanical ones (see
+3. Wire a check that enforces the mechanical ones: a hook that refuses the action before it happens
+   (see [`hooks/`](hooks/)), and a review that catches what got through (see
    [`skills/guardrail-check.md`](skills/guardrail-check.md)).
 
 The orchestration is the easy part. The gates are the product.

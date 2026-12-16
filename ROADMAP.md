@@ -9,11 +9,12 @@ This repo is built openly, around one idea: **adopt AI without losing control of
 - **A drop-in `AGENTS.md` template.**
 
 ## Also here now
+- **Enforcement hooks (guardrail 14).** Claude Code hooks that refuse writes to protected paths, merges and pushes to protected branches, and production commands before they run, with the override kept in the session's environment. A fixture suite (`hooks/test/`) pins what each blocks and lets through, including the false positive it deliberately accepts.
 - **The claim-checker.** A runnable, deterministic tool that checks an agent's state claims ("merged", "done", "no secrets added") against the repo, and says plainly which it can't verify. Built, with a committed self-test (`claim-check/selftest.sh`) that reproduces the controlled-repo verification, plus a reproducible demo against a live public one.
 
 ## Next — the economics & control of AI adoption
-The same control thesis, applied to the money and the dependencies. This is direction only; nothing here is built out yet.
-- **Cost discipline.** As pricing shifts from flat/abundant to metered, wasteful AI habits turn into a bill. Cost becomes a gate type of its own, one measured in *spend* rather than blast-radius: opt in before you fan out, batch verification, resume instead of relaunch, route work to the cheapest model that passes the check. The metric is cost per outcome, not tokens consumed.
+The same control thesis, applied to the money and the dependencies. Direction only, except for the first runnable piece noted below.
+- **Cost discipline.** As pricing shifts from flat/abundant to metered, wasteful AI habits turn into a bill. Cost becomes a gate type of its own, one measured in *spend* rather than blast-radius: opt in before you fan out, batch verification, resume instead of relaunch, route work to the cheapest model that passes the check. The metric is cost per outcome, not tokens consumed. The directives are written up in [`USAGE.md`](USAGE.md). First runnable piece: [`hooks/context-guard.js`](hooks/context-guard.js). Every turn re-reads the whole conversation, so context size drives cost per turn; the hook warns past a threshold and makes the agent say whether the next step needs that history or can restart from files. What's still missing is a reproducible measurement of the saving on public tasks.
 - **Model portability / no lock-in.** The hedge against a provider's price or capability change: put the model behind a contract you own, the same spec-don't-generate firewall as guardrail #5, so a switch becomes an adapter swap rather than a rewrite. Evals (scoring output on your own tasks, the claim-checker engine) are what turn a switch into a measured decision.
 - **Take the pipeline to a public end-to-end run.** The seven-agent design in [`pipeline/DESIGN.md`](pipeline/DESIGN.md), carried to a real run on a public repo. The prompts, the raw output, and whatever broke, landed in [`examples/`](examples/).
 
